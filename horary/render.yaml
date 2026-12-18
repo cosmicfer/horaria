@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: horaria
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: CODE_SECRET
+        sync: false
+      - key: ADMIN_KEY
+        sync: false

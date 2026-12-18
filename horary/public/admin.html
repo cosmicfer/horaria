@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Códigos · Horaria</title><link rel="stylesheet" href="css/style.css"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet"></head>
+<body><nav><div class="wrap"><a class="logo" href="/"><span class="mark"></span><span class="word"></span></a></div></nav><header class="hero"><h1>Códigos de acceso</h1></header><main>
+<fieldset><legend>Generar</legend>
+<label>Clave de administrador<input id="key" type="password" autocomplete="off"></label>
+<label>Cantidad (1–100)<input id="n" type="number" value="5" min="1" max="100"></label>
+<label>Días de validez (1–365)<input id="days" type="number" value="30" min="1" max="365"></label>
+<button id="go" class="primary">Generar códigos</button><p id="err" class="err" role="alert"></p>
+<textarea id="out" class="codes" readonly></textarea></fieldset></main>
+<script type="module" src="js/admin.js"></script></body></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astrología horaria · Cosmic Fer</title>
+<meta name="description" content="Juicio de astrología horaria (William Lilly) para una pregunta concreta.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="/" aria-label="Cosmic Fer, inicio"><span class="mark"></span><span class="word"></span></a></div></nav>
+<header class="hero"><p class="eyebrow">Astrología horaria</p><h1>Una pregunta concreta, <span>un juicio claro</span></h1><p class="lead">Haz tu pregunta en el momento en que la formulas y recibe el análisis según las reglas de William Lilly.</p></header>
+<main>
+
+<section id="s-code" class="stage">
+  <fieldset><legend>Tu código de acceso</legend>
+    <p>Cada código sirve para <b>una sola consulta</b>. Al ingresarlo verás primero cómo formular bien tu pregunta.</p>
+    <input id="code" placeholder="HOR-XXXXXX-XXX-XXXXXX" aria-label="Código" autocapitalize="characters" spellcheck="false">
+    <button id="verify" type="button" class="primary">Entrar</button>
+    <p class="pay" id="pay" hidden><a id="paylink" target="_blank" rel="noopener">Pagar la consulta</a> <span id="price" class="muted"></span><br><span class="muted">Después de pagar recibirás tu código.</span></p>
+    <p id="err1" class="err" role="alert"></p>
+  </fieldset>
+</section>
+
+<section id="s-guia" class="stage" hidden>
+  <fieldset><legend>Antes de preguntar</legend>
+    <p>La clave de una pregunta horaria es que plantee <b>una situación concreta, una inquietud real y un resultado que todavía está por resolverse</b>. No sirve preguntar cualquier cosa sobre el futuro ni pedir una descripción general de lo que podría pasar.</p>
+  </fieldset>
+  <fieldset><legend>Cómo SÍ preguntar</legend>
+    <p><b>Situación:</b> Estoy considerando cambiar de trabajo. Tengo empleo, pero recibí una propuesta de otra empresa con mejores condiciones económicas, aunque no estoy seguro de que sea buena decisión.<br><b>Pregunta:</b> ¿Me conviene aceptar la propuesta de trabajo que recibí?</p>
+    <p class="muted">Otras preguntas válidas:</p>
+    <ul>
+      <li>¿Conseguiré el empleo para el que tuve una entrevista esta semana?</li>
+      <li>¿Es buen momento para iniciar mi negocio?</li>
+      <li>¿Se concretará la venta de mi propiedad?</li>
+      <li>¿Volverá a contactarme esta persona con intención de retomar la relación?</li>
+      <li>¿Me aprobarán la solicitud de visa que presenté?</li>
+      <li>¿Es conveniente mudarme a España durante los próximos meses?</li>
+    </ul>
+  </fieldset>
+  <fieldset><legend>Cómo NO preguntar</legend>
+    <table>
+      <tr><th>Pregunta</th><th>Problema</th></tr>
+      <tr><td>¿Qué me depara el futuro?</td><td>Demasiado general.</td></tr>
+      <tr><td>¿Seré feliz?</td><td>No define un acontecimiento concreto.</td></tr>
+      <tr><td>¿Cómo me irá en el amor?</td><td>Es un tema amplio, no una situación específica.</td></tr>
+      <tr><td>¿Voy a tener éxito?</td><td>No define qué significa éxito.</td></tr>
+      <tr><td>¿Cuándo encontraré al amor de mi vida?</td><td>Predicción indefinida, sin contexto concreto.</td></tr>
+      <tr><td>¿Qué piensa de mí?</td><td>Busca pensamientos privados, no un acontecimiento verificable.</td></tr>
+      <tr><td>¿Debo cambiar toda mi vida?</td><td>Demasiado amplia, sin una decisión delimitada.</td></tr>
+    </table>
+  </fieldset>
+  <fieldset><legend>Cómo armarla en tres pasos</legend>
+    <ol>
+      <li><b>Situación actual:</b> qué está sucediendo y qué motivó tu consulta.</li>
+      <li><b>Asunto de interés:</b> sobre qué situación, decisión o acontecimiento necesitas claridad.</li>
+      <li><b>Pregunta principal:</b> una sola, concreta y directa.</li>
+    </ol>
+    <p>Para que sea adecuada:</p>
+    <ol>
+      <li><b>Genuina:</b> debe existir un interés real tuyo.</li>
+      <li><b>Concreta:</b> una situación delimitada, no una exploración general de la vida.</li>
+      <li><b>Vigente:</b> algo que ocurre o importa ahora.</li>
+      <li><b>Con incertidumbre:</b> el resultado todavía no está definido.</li>
+      <li><b>Una sola pregunta por carta:</b> no mezcles varios asuntos.</li>
+      <li><b>Clara:</b> no necesitas lenguaje astrológico ni conocimientos técnicos.</li>
+    </ol>
+    <p class="muted">La carta responde a una pregunta concreta, no a la totalidad de tu vida. Tu código sirve para una sola pregunta: pregúntala con calma y no la repitas.</p>
+    <button id="ok" type="button" class="primary">Entendido, hacer mi pregunta</button>
+  </fieldset>
+</section>
+
+<form id="f" class="stage" autocomplete="off" hidden>
+  <fieldset><legend>1 · Tu pregunta</legend>
+    <label>Situación actual<textarea id="sit" rows="3" placeholder="Qué está pasando y qué motivó la consulta"></textarea></label>
+    <label>Asunto de interés<select id="house"></select></label>
+    <label>Pregunta (una sola, concreta)<input id="q" maxlength="300" placeholder="¿Me conviene aceptar la propuesta que recibí?"></label>
+    <div class="checks" id="checks">
+      <label><input type="checkbox"> Es genuina: me importa de verdad</label>
+      <label><input type="checkbox"> Es concreta, no una exploración general</label>
+      <label><input type="checkbox"> Está vigente ahora</label>
+      <label><input type="checkbox"> El resultado aún no está definido</label>
+      <label><input type="checkbox"> Es una sola pregunta</label>
+    </div>
+  </fieldset>
+  <fieldset><legend>2 · Lugar y momento</legend>
+    <p class="muted">Usa el lugar y la hora en que haces la pregunta.</p>
+    <div class="row"><input id="place" value="Ciudad de Panamá" aria-label="Lugar"><button type="button" id="search">Buscar</button></div>
+    <select id="results" hidden></select>
+    <p id="placeinfo" class="muted"></p>
+    <div class="row"><input type="date" id="date"><input type="time" id="time"><button type="button" id="now">Ahora</button></div>
+  </fieldset>
+  <button id="go" class="primary">Obtener juicio</button>
+  <p id="err" class="err" role="alert"></p>
+</form>
+
+<section id="out" hidden>
+  <div id="verdict"></div>
+  <div id="panels"></div>
+  <button id="dl" type="button">Descargar juicio (.txt)</button>
+  <p class="muted">Tu código ya fue usado. Para otra consulta necesitas un código nuevo.</p>
+</section>
+</main>
+<footer>© Cosmic Fer <span>⚸</span> · Plan your life with the cosmos<small>Reglas: William Lilly, <i>Christian Astrology</i> (1647). No sustituye el criterio del astrólogo.</small></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

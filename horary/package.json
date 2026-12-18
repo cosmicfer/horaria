@@ -1,0 +1,10 @@
+{
+  "name": "horaria-cosmic-fer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Juicio horario (Lilly) en texto, con acceso por código de un solo uso",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server/server.js", "test": "node --test tests/*.test.mjs" },
+  "dependencies": { "astronomy-engine": "2.1.19" }
+}
